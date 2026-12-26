@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #F5EFE4;
+  --ivory-deep: #EAE2D3;
+  --espresso: #322017;
+  --espresso-muted: #5A473C;
+  --charcoal: #171613;
+  --olive: #69734B;
+  --gold: #D9C530;
+  --terracotta: #8F4F38;
+  --hairline: rgba(50, 32, 23, 0.14);
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-ivory-deep: var(--ivory-deep);
+  --color-espresso: var(--espresso);
+  --color-espresso-muted: var(--espresso-muted);
+  --color-charcoal: var(--charcoal);
+  --color-olive: var(--olive);
+  --color-gold: var(--gold);
+  --color-terracotta: var(--terracotta);
+  --color-hairline: var(--hairline);
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+}
+
+html {
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--espresso);
+  color: var(--ivory);
+}
+
+/* Subtle editorial paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(50, 32, 23, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Editorial hairline divider */
+.editorial-rule {
+  height: 1px;
+  background-color: var(--hairline);
+}
+
+/* Text reveal mask utility */
+.reveal-mask {
+  overflow: hidden;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+
+/* Reduced motion safeguard */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
