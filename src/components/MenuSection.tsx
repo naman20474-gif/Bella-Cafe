@@ -729,6 +729,8 @@ export function MenuSection() {
                       <img
                         src={item.imageUrl}
                         alt={item.name}
+                        loading={Math.abs(v - shelfData.base.length) <= 2 ? "eager" : "lazy"}
+                        decoding="async"
                         draggable={false}
                         className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       />

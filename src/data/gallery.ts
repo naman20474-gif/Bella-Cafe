@@ -37,7 +37,7 @@ export const SAMPLE_GALLERY_IMAGES: GalleryImage[] = [
     category: "Coffee Craft",
     caption:
       "Hand-poured rosetta microfoam served in our house Bella Cafe porcelain.",
-    imageUrl: "/images/real-gallery/bella-actual-gallery/bella-latte.png",
+    imageUrl: "/images/real-gallery/bella-actual-gallery/bella-latte.webp",
     aspect: "portrait",
     isConceptual: false,
   },

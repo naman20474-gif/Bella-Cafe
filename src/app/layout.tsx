@@ -101,6 +101,7 @@ export default function RootLayout({
     },
     servesCuisine: ["Specialty Coffee", "European", "Italian", "Artisanal Bakery"],
     telephone: CAFE_CONFIG.contact.phoneDisplay,
+    sameAs: [CAFE_CONFIG.contact.instagramUrl],
     priceRange: CAFE_CONFIG.brand.priceRange,
     aggregateRating: {
       "@type": "AggregateRating",

@@ -43,15 +43,15 @@ function makeVerticalGradient(stops: [number, string][]): THREE.CanvasTexture {
 
 function makeFloorTexture(): THREE.CanvasTexture {
   const c = document.createElement("canvas");
-  c.width = 1024;
-  c.height = 1024;
+  c.width = 512;
+  c.height = 512;
   const ctx = c.getContext("2d")!;
-  const g = ctx.createRadialGradient(512, 512, (512 * RIN) / R, 512, 512, 512);
+  const g = ctx.createRadialGradient(256, 256, (256 * RIN) / R, 256, 256, 256);
   g.addColorStop(0, "#141210");
   g.addColorStop(0.55, "#231B16");
   g.addColorStop(1, "#171613");
   ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 1024, 1024);
+  ctx.fillRect(0, 0, 512, 512);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -131,6 +131,7 @@ export function GallerySection() {
     y: 0,
     visible: false,
   });
+  const [hallVisible, setHallVisible] = useState(false);
 
   const { reducedMotion } = useSmoothScroll();
 
@@ -143,6 +144,28 @@ export function GallerySection() {
   useEffect(() => {
     fetchGalleryImages().then(setImages);
   }, []);
+
+  // Defer WebGL Hall & 8 texture downloads until user scrolls near #gallery
+  useEffect(() => {
+    if (viewMode !== "hall") return;
+    const host = hallHostRef.current;
+    if (!host) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const f = requestAnimationFrame(() => setHallVisible(true));
+      return () => cancelAnimationFrame(f);
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setHallVisible(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "350px" }
+    );
+    obs.observe(host);
+    return () => obs.disconnect();
+  }, [viewMode]);
 
   // Keyboard navigation for lightbox
   useEffect(() => {
@@ -166,7 +189,7 @@ export function GallerySection() {
 
   // 3D WebGL Haunted-Hall / Bella Gallery Passage
   useEffect(() => {
-    if (viewMode !== "hall") return;
+    if (viewMode !== "hall" || !hallVisible) return;
     const host = hallHostRef.current;
     if (!host) return;
 
@@ -214,7 +237,7 @@ export function GallerySection() {
     const shadowTex = makeShadowTexture();
     disposables.push(outerTex, innerTex, floorTex, haloTex, shadowTex);
 
-    const outerWallGeo = new THREE.CylinderGeometry(R, R, H, 160, 1, true);
+    const outerWallGeo = new THREE.CylinderGeometry(R, R, H, 72, 1, true);
     const outerWallMat = new THREE.MeshBasicMaterial({
       map: outerTex,
       side: THREE.BackSide,
@@ -223,7 +246,7 @@ export function GallerySection() {
     outerWall.position.y = H / 2;
     scene.add(outerWall);
 
-    const innerWallGeo = new THREE.CylinderGeometry(RIN, RIN, H, 120, 1, true);
+    const innerWallGeo = new THREE.CylinderGeometry(RIN, RIN, H, 64, 1, true);
     const innerWallMat = new THREE.MeshBasicMaterial({
       map: innerTex,
       side: THREE.FrontSide,
@@ -232,13 +255,13 @@ export function GallerySection() {
     innerWall.position.y = H / 2;
     scene.add(innerWall);
 
-    const floorGeo = new THREE.CircleGeometry(R, 160);
+    const floorGeo = new THREE.CircleGeometry(R, 72);
     const floorMat = new THREE.MeshBasicMaterial({ map: floorTex });
     const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
     scene.add(floor);
 
-    const ceilGeo = new THREE.CircleGeometry(R, 160);
+    const ceilGeo = new THREE.CircleGeometry(R, 72);
     const ceilMat = new THREE.MeshBasicMaterial({
       color: 0x1a1512,
       side: THREE.BackSide,
@@ -653,7 +676,7 @@ export function GallerySection() {
         host.removeChild(dom);
       }
     };
-  }, [images, openLightbox, reducedMotion, selectedIdx, viewMode]);
+  }, [hallVisible, images, openLightbox, reducedMotion, selectedIdx, viewMode]);
 
   const activeItem = selectedIdx !== null ? images[selectedIdx] : null;
 
@@ -810,7 +833,8 @@ export function GallerySection() {
                         src={item.imageUrl}
                         alt={item.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, 55vw"
+                        quality={75}
+                        sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />

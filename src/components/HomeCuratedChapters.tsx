@@ -158,6 +158,7 @@ export function HomeCuratedChapters() {
                   src={chapter.image}
                   alt={chapter.alt}
                   fill
+                  quality={75}
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />

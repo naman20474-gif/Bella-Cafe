@@ -14,7 +14,28 @@ export function Coffee3DSection() {
   const canvasHostRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef({ value: 0 });
   const [useFallback, setUseFallback] = useState(false);
+  const [inView, setInView] = useState(false);
   const { reducedMotion } = useSmoothScroll();
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const f = requestAnimationFrame(() => setInView(true));
+      return () => cancelAnimationFrame(f);
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setInView(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "350px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -23,6 +44,7 @@ export function Coffee3DSection() {
       const frame = requestAnimationFrame(() => setUseFallback(true));
       return () => cancelAnimationFrame(frame);
     }
+    if (!inView) return;
 
     const host = canvasHostRef.current;
     if (!host) return;
@@ -267,7 +289,7 @@ export function Coffee3DSection() {
         host.removeChild(renderer.domElement);
       }
     };
-  }, [reducedMotion]);
+  }, [inView, reducedMotion]);
 
   return (
     <section
@@ -312,6 +334,7 @@ export function Coffee3DSection() {
                   src="/images/gallery-barista.jpg"
                   alt="Espresso extraction into handmade ceramic cup at Bella Cafe"
                   fill
+                  quality={75}
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
                 />

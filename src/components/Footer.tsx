@@ -57,6 +57,16 @@ export function Footer() {
             <p className="text-ivory/75 pt-1">
               {CAFE_CONFIG.contact.phoneDisplay}
             </p>
+            <p className="pt-1">
+              <a
+                href={CAFE_CONFIG.contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ivory/80 hover:text-gold transition-colors"
+              >
+                Instagram: {CAFE_CONFIG.contact.instagramHandle}
+              </a>
+            </p>
           </div>
         </div>
 

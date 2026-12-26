@@ -28,8 +28,10 @@ export const CAFE_CONFIG = {
     phoneDisplay: process.env.NEXT_PUBLIC_CAFE_PHONE_DISPLAY || "+91 91255 33221",
     whatsappNumber: process.env.NEXT_PUBLIC_CAFE_WHATSAPP_NUMBER || "919125533221",
     isPhoneConfigured: true,
-    instagramUrl: process.env.NEXT_PUBLIC_CAFE_INSTAGRAM_URL || "https://instagram.com/",
-    instagramHandle: "@bellacafe.lucknow",
+    instagramUrl:
+      process.env.NEXT_PUBLIC_CAFE_INSTAGRAM_URL ||
+      "https://www.instagram.com/bella_cafe_lucknow/",
+    instagramHandle: "@bella_cafe_lucknow",
     email: "reservations@bellacafelucknow.example",
   },
   defaultHours: [

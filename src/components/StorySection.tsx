@@ -22,15 +22,14 @@ export function StorySection() {
       if (backImgRef.current) {
         gsap.fromTo(
           backImgRef.current,
-          { clipPath: "inset(14% 0% 0% 0%)", scale: 1.06 },
+          { scale: 1.03 },
           {
-            clipPath: "inset(0% 0% 0% 0%)",
             scale: 1,
-            duration: 1.1,
+            duration: 1.0,
             ease: "power3.out",
             scrollTrigger: {
               trigger: backImgRef.current,
-              start: "top 82%",
+              start: "top 90%",
               once: true,
             },
           }
@@ -128,8 +127,12 @@ export function StorySection() {
                 src="/images/bella-philosophy-2.jpg"
                 alt="Curved espresso bar and sculptural warm lighting inside Bella Cafe, Gomti Nagar"
                 fill
-                sizes="(max-width: 1024px) 80vw, 40vw"
+                preload
+                fetchPriority="high"
                 loading="eager"
+                decoding="sync"
+                quality={75}
+                sizes="(max-width: 1024px) 82vw, 40vw"
                 className="object-cover"
               />
             </div>
@@ -139,10 +142,11 @@ export function StorySection() {
               className="relative sm:absolute sm:right-0 sm:bottom-0 mt-6 sm:mt-0 w-[72%] sm:w-[56%] ml-auto aspect-[4/3] rounded-2xl overflow-hidden border-4 border-espresso shadow-2xl"
             >
               <Image
-                src="/images/real-gallery/bella-actual-gallery/bella-latte.png"
+                src="/images/real-gallery/bella-actual-gallery/bella-latte.webp"
                 alt="Signature Bella Cafe latte with rosetta microfoam"
                 fill
-                sizes="(max-width: 1024px) 70vw, 28vw"
+                quality={75}
+                sizes="(max-width: 640px) 72vw, (max-width: 1024px) 56vw, 28vw"
                 className="object-cover"
               />
             </div>

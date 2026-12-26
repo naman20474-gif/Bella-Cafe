@@ -87,7 +87,10 @@ export function HeroSection() {
           src="/images/hero-cafe.jpg"
           alt="Warm sunlit European-inspired interior at Bella Cafe, Gomti Nagar, Lucknow"
           fill
-          priority
+          preload
+          fetchPriority="high"
+          loading="eager"
+          decoding="sync"
           quality={88}
           sizes="100vw"
           className="object-cover object-center"
